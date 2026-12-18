@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مِنجاز — قائمة مهام بسيطة</title>
+<meta name="description" content="مِنجاز: قائمة مهام عربية سريعة وبسيطة. أضف مهامك، علّم عليها لما تخلّص، وكل حاجة بتتحفظ على جهازك.">
+<meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="مِنجاز — يومك أوضح، مهمة بمهمة">
+<meta property="og:description" content="قائمة مهام عربية بسيطة وسريعة، بتتحفظ على جهازك.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2317181B'/%3E%3Cpath d='M9.5 16.5l4.2 4.2 8.8-9' fill='none' stroke='%23E9A07C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.4 4.4L19.5 6.3"/></svg>
+      </span>
+      <span class="brand__name">مِنجاز</span>
+    </div>
+    <p class="topbar__date" id="today"></p>
+  </header>
+
+  <div class="layout">
+  <main>
+    <section class="hero">
+      <p class="hero__eyebrow">قائمة مهامك</p>
+      <h1 class="hero__title">يومك أوضح،<br>مهمة بمهمة.</h1>
+      <p class="hero__sub">اكتب المهمة، علّم عليها لما تخلّص، والباقي بيتحفظ لوحده على جهازك.</p>
+    </section>
+
+    <form class="composer" id="composer" novalidate>
+      <label class="sr-only" for="task-input">مهمة جديدة</label>
+      <input
+        id="task-input"
+        class="composer__input"
+        type="text"
+        name="task"
+        placeholder="اكتب مهمة جديدة…"
+        autocomplete="off"
+        maxlength="140"
+        enterkeyhint="done">
+      <button class="btn-add" type="submit">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="btn-add__label">إضافة</span>
+      </button>
+    </form>
+
+    <section class="board" aria-labelledby="board-title">
+      <h2 class="sr-only" id="board-title">قائمة المهام</h2>
+
+      <div class="board__head">
+        <div class="filters" role="group" aria-label="فلترة المهام">
+          <button class="chip is-active" type="button" aria-pressed="true" data-filter="all">
+            الكل <span class="chip__count" data-count="all">0</span>
+          </button>
+          <button class="chip" type="button" aria-pressed="false" data-filter="open">
+            مفتوحة <span class="chip__count" data-count="open">0</span>
+          </button>
+          <button class="chip" type="button" aria-pressed="false" data-filter="done">
+            منجزة <span class="chip__count" data-count="done">0</span>
+          </button>
+        </div>
+        <p class="remaining" id="remaining" aria-live="polite"></p>
+      </div>
+
+      <div class="progress" aria-hidden="true"><span class="progress__fill" id="progress-fill"></span></div>
+
+      <ul class="tasks" id="task-list"></ul>
+
+      <div class="empty" id="empty" hidden>
+        <span class="empty__art" aria-hidden="true">
+          <svg viewBox="0 0 96 96" width="88" height="88" fill="none">
+            <rect x="18" y="14" width="60" height="70" rx="12" stroke="currentColor" stroke-width="2.2" opacity=".38"/>
+            <path d="M33 38h30M33 52h22M33 66h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+            <circle cx="70" cy="70" r="15" fill="var(--surface)" stroke="currentColor" stroke-width="2.2" opacity=".55"/>
+            <path d="M63.5 70.2l4.6 4.6 8-8.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <h3 class="empty__title" id="empty-title"></h3>
+        <p class="empty__text" id="empty-text"></p>
+      </div>
+
+      <div class="board__foot" id="board-foot" hidden>
+        <button class="link-btn" id="clear-done" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7M6.5 7l.9 12.1A1.6 1.6 0 0 0 9 20.7h6a1.6 1.6 0 0 0 1.6-1.6L17.5 7"/></svg>
+          حذف المنجزة
+        </button>
+        <p class="save-note">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7 3v5.2c0 4.1-2.8 7.4-7 8.8-4.2-1.4-7-4.7-7-8.8V6.5l7-3z"/><path d="M9 12.2l2.2 2.2 4-4.2"/></svg>
+          المهام بتتحفظ تلقائيًا على جهازك
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <aside class="side" aria-label="نظرة سريعة">
+    <div class="side__block">
+      <h2 class="side__title">نظرة سريعة</h2>
+      <dl class="stats">
+        <div class="stat">
+          <dt>كل المهام</dt>
+          <dd id="stat-total">0</dd>
+        </div>
+        <div class="stat">
+          <dt>مفتوحة</dt>
+          <dd id="stat-open">0</dd>
+        </div>
+        <div class="stat stat--accent">
+          <dt>منجزة</dt>
+          <dd id="stat-done">0</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="side__block">
+      <h2 class="side__title">نصيحة صغيرة</h2>
+      <p class="side__tip">علّم على المهمة أول ما تخلّصها. اللي بيفضل مفتوح بياخد مساحة في دماغك من غير ما تحس.</p>
+    </div>
+  </aside>
+  </div>
+
+  <footer class="page-foot">
+    <p>مِنجاز — مشروع صغير مبني بـ HTML وCSS وJavaScript خالص، من غير أي مكتبات.</p>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="toast__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.8"/></svg>
+  </span>
+  <span class="toast__text" id="toast-text"></span>
+  <button class="toast__action" id="toast-action" type="button" hidden>تراجع</button>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
